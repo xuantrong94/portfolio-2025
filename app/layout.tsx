@@ -18,7 +18,7 @@ const calistoga = Calistoga({
 });
 
 export const metadata: Metadata = {
-  title: 'Xuan Trong Portfolio',
+  title: "Xuan Trong's Portfolio",
   description: 'A portfolio website showcasing projects and skills.',
 };
 
