@@ -6,12 +6,12 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = ['home', 'projects', 'about'];
+    const sections = ['home', 'experience', 'about'];
 
     const observerOptions = {
       root: null,
-      rootMargin: '-10% 0px -10% 0px',
-      threshold: [0, 0.1, 0.5, 1],
+      rootMargin: '-20% 0px -20% 0px',
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -33,41 +33,35 @@ export default function Header() {
       }
     }
 
-    // Additional scroll handler for better detection of bottom section
+    // Additional scroll handler for better detection of sections
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-
-      // If we're near the bottom of the page, activate contact section
-      if (scrollPosition >= documentHeight - 50) {
-        setActiveSection('contact');
-        return;
-      }
-
-      // Otherwise, find the section that's most visible in the viewport
-      let closestSection = 'home';
-      let closestDistance = Infinity;
+      // Find the section that has the most area visible in the viewport
+      let mostVisibleSection = 'home';
+      let maxVisibleArea = 0;
 
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
         if (element) {
           const rect = element.getBoundingClientRect();
-          const viewportCenter = window.innerHeight / 2;
-          const elementCenter = rect.top + rect.height / 2;
-          const distance = Math.abs(viewportCenter - elementCenter);
+          const viewportHeight = window.innerHeight;
 
-          if (
-            rect.top <= viewportCenter &&
-            rect.bottom >= viewportCenter &&
-            distance < closestDistance
-          ) {
-            closestDistance = distance;
-            closestSection = sectionId;
+          // Calculate visible area of the section
+          const visibleTop = Math.max(0, -rect.top);
+          const visibleBottom = Math.min(
+            rect.height,
+            viewportHeight - rect.top
+          );
+          const visibleArea = Math.max(0, visibleBottom - visibleTop);
+
+          // Consider section active if it has significant visible area
+          if (visibleArea > maxVisibleArea && visibleArea > 100) {
+            maxVisibleArea = visibleArea;
+            mostVisibleSection = sectionId;
           }
         }
       }
 
-      setActiveSection(closestSection);
+      setActiveSection(mostVisibleSection);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -91,7 +85,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 mx-auto flex items-center justify-center">
-      <nav className="container flex w-auto gap-1 rounded-full border border-white/15 p-0.5 backdrop-blur">
+      <nav className="flex w-auto gap-1 rounded-full border border-white/15 p-0.5 backdrop-blur">
         <Link
           href={'#home'}
           className={getNavItemClass('home')}
@@ -99,10 +93,10 @@ export default function Header() {
           Home
         </Link>
         <Link
-          href={'#projects'}
-          className={getNavItemClass('projects')}
+          href={'#experience'}
+          className={getNavItemClass('experience')}
         >
-          Projects
+          Experience
         </Link>
         <Link
           href={'#about'}

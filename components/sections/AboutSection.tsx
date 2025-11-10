@@ -11,6 +11,48 @@ import Card from '../Card';
 import CardHeader from '../CardHeader';
 import ToolboxItems from '../ToolboxItems';
 import SectionHeader from './SectionHeader';
+import {
+  GraduationCap,
+  Award,
+  ExternalLink,
+  Calendar,
+  Building2,
+} from 'lucide-react';
+
+const educations = [
+  {
+    title: 'Bachelor of Science in Environmental Engineering Technology',
+    institution: 'University of Natural Sciences',
+    type: 'degree',
+    year: 2016,
+    icon: GraduationCap,
+  },
+  {
+    title: 'Bachelor of Law',
+    institution: 'University of Law, Hue University',
+    type: 'degree',
+    icon: GraduationCap,
+    year: 2022,
+  },
+  {
+    title:
+      'Certificate of completion: ReactJs - The Complete ReactJs Course For Beginners',
+    institution: 'Udemy',
+    year: 2025,
+    type: 'certificate',
+    link: 'https://www.udemy.com/certificate/UC-b16f7779-ab19-4b0b-b460-39d462fe704e/',
+    icon: Award,
+  },
+  {
+    title:
+      'Certificate of completion: Node.js, Express, MongoDB & More: The Complete Bootcamp',
+    institution: 'Udemy',
+    year: 2025,
+    type: 'certificate',
+    link: 'https://www.udemy.com/certificate/UC-06a7e7aa-0e4f-4228-be3a-5220939939d9/',
+    icon: Award,
+  },
+];
 
 const toolboxItems = [
   {
@@ -123,15 +165,52 @@ const AboutSection = () => {
         />
         <div className="mt-20 flex flex-col gap-8">
           <div className="md:grid md:grid-cols-5 md:gap-8">
-            <Card className="col-span-2 h-80 p-0">
+            <Card className="col-span-5 p-0">
               <CardHeader
-                title="My Reads"
-                description="Explore my favorite books and authors."
+                title="Educations & Certifications"
+                description="Explore my educational background and certifications."
                 className="px-6 pt-6 md:px-8 md:pt-8"
               />
-              {/* TODO: add book images */}
+              <div className="space-y-2 p-6">
+                {educations.map((edu, index) => (
+                  <div
+                    key={index}
+                    className="rounded-lg border border-slate-600/30 bg-slate-700/50 p-2 transition-colors hover:border-emerald-500/30 hover:bg-slate-700"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-grow">
+                        <h4 className="mb-1 line-clamp-2 text-sm font-medium text-white">
+                          {edu.title}
+                        </h4>
+                        <p className="text-xs text-slate-400">
+                          {edu.institution}
+                        </p>
+                        <p className="text-xs text-slate-500">{edu.year}</p>
+                        {edu.link && (
+                          <a
+                            href={edu.link}
+                            className="mt-2 inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View Certificate
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                      <div className="flex-shrink-0">
+                        {edu.type === 'degree' ? (
+                          <GraduationCap className="h-4 w-4 text-blue-400" />
+                        ) : (
+                          <Award className="h-4 w-4 text-emerald-400" />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </Card>
-            <Card className="col-span-3 h-80 p-0">
+            <Card className="col-span-2 h-80 p-0">
               <CardHeader
                 title="Tech Toolbox"
                 description="Technologies and tools I frequently use in my projects."
@@ -148,7 +227,7 @@ const AboutSection = () => {
                 animationDirection="right"
               />
             </Card>
-            <Card className="col-span-5 flex h-80 flex-col p-0">
+            <Card className="col-span-3 flex h-80 flex-col p-0">
               <CardHeader
                 title="Beyond the Code"
                 description="Explore my interests and hobbies outside of programming."

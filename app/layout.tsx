@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Calistoga, Inter } from 'next/font/google';
 import './globals.css';
 import Footer from '@/components/sections/Footer';
+import CallButton from '@/components/CallButton';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -28,10 +29,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(`bg-gray-900 font-sans text-white antialiased`)}>
+      <body
+        className={cn(
+          `bg-gray-900 font-sans text-white antialiased`,
+          inter.variable,
+          calistoga.variable
+        )}
+      >
         <Header />
         {children}
         <Footer />
+        <CallButton phoneNumber="+1234567890" />
       </body>
     </html>
   );

@@ -1,9 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import ImgGrain from '@/assets/images/texture/ImgGrain.jpg';
+import Link from 'next/link';
+import { MAIL } from '@/shared/constants';
 export default function ContactSection() {
   return (
     <div
-      className="py-16 pt-12 lg:py-24 lg:pt-20"
+      className="relative z-10 py-16 pt-12 lg:py-24 lg:pt-20"
       id="contact"
     >
       <div className="container">
@@ -25,10 +27,13 @@ export default function ContactSection() {
               </p>
             </div>
             <div>
-              <button className="inline-flex h-12 w-max items-center gap-2 rounded-xl border border-gray-900 bg-gray-900 px-6 text-white">
+              <Link
+                href={`mailto:${MAIL}`}
+                className="inline-flex h-12 w-max items-center gap-2 rounded-xl border border-gray-900 bg-gray-900 px-6 text-white"
+              >
                 <span className="font-semibold">Contact Me</span>
                 <ArrowUpRight />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

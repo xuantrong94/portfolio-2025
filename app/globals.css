@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '../assets/styles/flip-book.css';
 
 html {
   scroll-behavior: smooth;
